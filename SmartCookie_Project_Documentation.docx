@@ -1,0 +1,87 @@
+Smart Cookie - Project Documentation
+
+Table of Contents
+1. System Overview
+2. Frontend Architecture
+3. Backend Architecture
+4. Database Design
+5. State Management
+6. Authentication & Authorization
+7. API Design
+8. Component Architecture
+9. Deployment Architecture
+10. Security Architecture
+11. Performance Considerations
+12. Monitoring & Analytics
+
+1. System Overview
+Smart Cookie is a comprehensive student-teacher reward system built with modern web technologies. The system follows a client-server architecture with a React frontend and a PostgreSQL backend.
+
+High-Level Architecture:
+- React Client: Components, State Management, Routing
+- PostgreSQL DB Backend: Database, Custom Auth, Real-time (optional)
+- External Services: Email, Analytics, Monitoring
+
+Technology Stack:
+Frontend: React 18 + TypeScript, Tailwind CSS, Zustand, React Router, Lucide React, Vite
+Backend: PostgreSQL, custom authentication (email/password, JWT), optional real-time via websockets/polling, RLS
+Development Tools: ESLint, TypeScript, PostCSS, Git
+
+2. Frontend Architecture
+- Component hierarchy: App > Router > Header, Main Content, Footer, Global Components
+- Design patterns: Container/Presentational, Compound Components, Custom Hooks
+- File organization: src/components, src/pages, src/stores, src/lib, src/hooks, src/types, src/utils
+
+3. Backend Architecture
+- Database (PostgreSQL): Stores all data, integrity via constraints, optimized with indexes
+- Authentication: Email/password, JWT sessions, role-based access
+- Real-time subscriptions (optional): Websockets or polling for live updates
+- Server-side functions: Complex logic, background jobs
+
+4. Database Design
+- Entity Relationship: Users, Profiles, Rewards, Achievements, User_Achievements, Redemptions, Notifications, Reward Categories, Reward Types, Institutions
+- Example schema:
+  - Rewards Table: id, from_user_id, to_user_id, category, points, reason, created_at, expires_at
+  - Achievements Table: id, title, description, points_required, category, icon, created_at
+- Indexes for performance on user and date columns
+
+5. State Management
+- Zustand store architecture: Slices for auth, rewards, achievements, UI state
+- Patterns: Slice, Action (async functions), Selector (computed values)
+
+6. Authentication & Authorization
+- Flow: User submits credentials, backend validates via PostgreSQL, JWT issued, token used for API requests
+- Role-based access: Student, Teacher, Admin, Sponsor, Parent; permission matrix for actions
+- Row Level Security (RLS): Example policy for users to view their own rewards
+
+7. API Design
+- RESTful endpoints for rewards, achievements, users
+- Example endpoints: GET/POST/DELETE /api/rewards, GET /api/achievements, GET/PUT /api/users/profile, GET /api/users/leaderboard
+- Real-time: PostgreSQL triggers and NOTIFY/LISTEN for updates
+
+8. Component Architecture
+- Categories: Layout (Header, Footer, Sidebar), UI (buttons, inputs), Feature (AwardPoints, RedeemPoints), Page components
+- Props patterns for base and feature components
+
+9. Deployment Architecture
+- Development: Vite dev server, local PostgreSQL, .env.local
+- Production: CDN for static assets, PostgreSQL cloud (AWS RDS, Azure), monitoring/analytics
+- Environment variables: VITE_DATABASE_URL, VITE_APP_ENV, VITE_ANALYTICS_ID
+
+10. Security Architecture
+- Authentication: JWT tokens, secure storage, auto-refresh
+- Authorization: RLS, role-based permissions, endpoint protection
+- Data security: Input validation, SQL injection/XSS prevention
+- Transport: HTTPS, secure headers, CORS
+- Best practices: Example input validation code
+
+11. Performance Considerations
+- Frontend: Code splitting, lazy loading, memoization
+- Backend: Indexing, query optimization, connection pooling, caching
+
+12. Monitoring & Analytics
+- Error tracking: Frontend boundaries, backend logging, user feedback
+- Performance: Page load, API, DB query times
+- Analytics: Page views, navigation, feature usage, engagement metrics
+
+For detailed schema, code samples, and configuration, refer to ARCHITECTURE.md, supabase/migrations/, and the src/ directory.
